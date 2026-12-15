@@ -67,11 +67,11 @@ admissions-system/
   - `created_at`
 - [/] Insert 1 admin with a hashed password (use `password_hash()` once to make the hash)
 - [/] Insert 1 student for testing
-- [] Export everything to `database/schema.sql`
+- [/] Export everything to `database/schema.sql`
 
 ## Batch 2: Database class + Logger
-- [ ] `classes/Database.php` connects with PDO and has one method that returns the connection
-- [ ] Test it by connecting and printing "connected"
+- [/] `classes/Database.php` connects with PDO and has one method that returns the connection
+- [/] Test it by connecting and printing "connected"
 - [ ] `classes/Logger.php` has a `log($action, $ticketId, $userId)` method
   - appends one line to `logs/ticket_activity.log`
   - format: `2026-12-02 09:10 | OPENED | ticket=27 | user=14`
