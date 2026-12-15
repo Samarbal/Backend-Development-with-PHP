@@ -28,7 +28,7 @@ Change ⬜ to ✅ when a batch is done.
 
 ## Batch 0: Setup
 - [/] Install XAMPP (or similar) with PHP 8.3+, MySQL, and Apache
-- [] Create the GitHub repo and clone it into `htdocs`
+- [/] Create the GitHub repo and clone it into `htdocs`
 - [/] Create the folders:
 ```
 admissions-system/
@@ -43,15 +43,15 @@ admissions-system/
 - [/] Add an empty `index.php` and make sure it opens in the browser
 
 ## Batch 1: Database
-- [ ] Create the database `admissions_db`
-- [ ] Table `users`
+- [/] Create the database `admissions_db`
+- [/] Table `users`
   - `id` (auto increment, PK)
   - `first_name`, `last_name`
   - `email` (unique)
   - `password` (hashed, never plain text)
   - `role` (`student` or `admin`, default `student`)
   - `created_at`
-- [ ] Table `tickets`
+- [/] Table `tickets`
   - `id` (auto increment, PK)
   - `student_id` (FK → users.id), which shows who opened the ticket
   - `subject`
@@ -59,15 +59,15 @@ admissions-system/
   - `question`
   - `status` (`open`, `in_progress`, `closed`, default `open`)
   - `created_at`
-- [ ] Table `ticket_replies`
+- [/] Table `ticket_replies`
   - `id` (auto increment, PK)
   - `ticket_id` (FK → tickets.id)
   - `user_id` (FK → users.id), which shows who wrote the reply (student or admin)
   - `message`
   - `created_at`
-- [ ] Insert 1 admin with a hashed password (use `password_hash()` once to make the hash)
-- [ ] Insert 1 student for testing
-- [ ] Export everything to `database/schema.sql`
+- [/] Insert 1 admin with a hashed password (use `password_hash()` once to make the hash)
+- [/] Insert 1 student for testing
+- [] Export everything to `database/schema.sql`
 
 ## Batch 2: Database class + Logger
 - [ ] `classes/Database.php` connects with PDO and has one method that returns the connection
