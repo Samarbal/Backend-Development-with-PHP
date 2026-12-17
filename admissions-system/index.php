@@ -9,4 +9,12 @@ if ($conn) {
     echo "\n database is connected";
 }
 
+require_once 'classes/Logger.php';
+
+$logger = new Logger();
+$logger->log('OPENED', 27, 14);
+
+echo "Logged successfully!";
+
+
 ?>
