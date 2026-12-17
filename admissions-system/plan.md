@@ -72,20 +72,20 @@ admissions-system/
 ## Batch 2: Database class + Logger
 - [/] `classes/Database.php` connects with PDO and has one method that returns the connection
 - [/] Test it by connecting and printing "connected"
-- [ ] `classes/Logger.php` has a `log($action, $ticketId, $userId)` method
+- [/] `classes/Logger.php` has a `log($action, $ticketId, $userId)` method
   - appends one line to `logs/ticket_activity.log`
   - format: `2026-12-02 09:10 | OPENED | ticket=27 | user=14`
   - uses `FILE_APPEND` so old lines are never deleted
   - never writes question text, reply text, or passwords
 
 ## Batch 3: Register, login, logout
-- [ ] `classes/User.php` with properties and a constructor
-- [ ] `register()`: first name, last name, email, and password, hashed with `password_hash()`; role is always `student`
-- [ ] `login()`: find the user by email, check with `password_verify()`, save `user_id` and `role` in `$_SESSION`
-- [ ] `logout()`: destroy the session
-- [ ] `updateProfile()`: edit name, email, and password
-- [ ] `includes/auth.php`: if there's no login, redirect to the login page
-- [ ] After login, send students to the student dashboard and admins to the admin dashboard
+- [/] `classes/User.php` with properties and a constructor
+- [/] `register()`: first name, last name, email, and password, hashed with `password_hash()`; role is always `student`
+- [/] `login()`: find the user by email, check with `password_verify()`, save `user_id` and `role` in `$_SESSION`
+- [/] `logout()`: destroy the session
+- [/] `changePassword()`: edit  password
+- [/] `includes/auth.php`: if there's no login, redirect to the login page
+- [/] After login, send students to the student dashboard and admins to the admin dashboard
 
 ## Batch 4: Student dashboard + new ticket
 - [ ] `classes/Ticket.php` with properties and a constructor
