@@ -88,12 +88,12 @@ admissions-system/
 - [/] After login, send students to the student dashboard and admins to the admin dashboard
 
 ## Batch 4: Student dashboard + new ticket
-- [ ] `classes/Ticket.php` with properties and a constructor
-- [ ] `Ticket::open()` saves the ticket with status `open` and returns the new ID
-- [ ] New ticket form with subject, category, and question
-- [ ] After submitting, show "Your ticket ID is #..."
-- [ ] Write `OPENED` to the log
-- [ ] Student dashboard: a table of **only this student's** tickets (subject, date, status)
+- [/] `classes/Ticket.php` with properties and a constructor
+- [/] `Ticket::open()` saves the ticket with status `open` and returns the new ID
+- [/] New ticket form with subject, category, and question
+- [/] After submitting, show "Your ticket ID is #..."
+- [/] Write `OPENED` to the log
+- [/] Student dashboard: a table of **only this student's** tickets (subject, date, status)
 
 ## Batch 5: Ticket page + replies
 - [ ] `classes/TicketReply.php` with `create()` and `getByTicket()`
