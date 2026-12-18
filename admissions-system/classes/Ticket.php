@@ -54,4 +54,25 @@ class Ticket {
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    // get a single ticket by id with student full name
+    public function getById($id) {
+        $query = "SELECT t.*, CONCAT(u.first_name, ' ', u.last_name) AS student_name
+                  FROM {$this->table} t
+                  JOIN users u ON t.student_id = u.id
+                  WHERE t.id = :id LIMIT 1";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':id', $id);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    // update ticket status
+    public function updateStatus($id, $status) {
+        $query = "UPDATE {$this->table} SET status = :status WHERE id = :id";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':id', $id);
+        $stmt->bindParam(':status', $status);
+        return $stmt->execute();
+    }
 }

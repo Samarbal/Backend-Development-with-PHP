@@ -47,7 +47,7 @@ $myTickets = $ticketObj->getByStudent($_SESSION['user_id']);
                         <td><?= htmlspecialchars($t['category']) ?></td>
                         <td><?= htmlspecialchars($t['created_at']) ?></td>
                         <td><strong><?= htmlspecialchars($t['status']) ?></strong></td>
-                        <td><a href="view_ticket.php?id=<?= $t['id'] ?>">View</a></td>
+                        <td><a href="ticket_view.php?id=<?= $t['id'] ?>">View</a></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

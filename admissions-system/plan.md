@@ -96,11 +96,11 @@ admissions-system/
 - [/] Student dashboard: a table of **only this student's** tickets (subject, date, status)
 
 ## Batch 5: Ticket page + replies
-- [ ] `classes/TicketReply.php` with `create()` and `getByTicket()`
-- [ ] Ticket page shows the original question at the top, then the replies from oldest to newest, with the author's name and the time
-- [ ] Reply form under the thread
-- [ ] When the **first admin reply** is added, the status changes to `in_progress`
-- [ ] A student can only open **their own** tickets (check `student_id` against the session)
+- [/] `classes/TicketReply.php` with `create()` and `getByTicket()`
+- [/] Ticket page shows the original question at the top, then the replies from oldest to newest, with the author's name and the time
+- [/] Reply form under the thread
+- [/] When the **first admin reply** is added, the status changes to `in_progress`
+- [/] A student can only open **their own** tickets (check `student_id` against the session)
 
 ## Batch 6: Admin dashboard + close ticket
 - [ ] Admin dashboard: **all** tickets with student name, subject, date, and status
