@@ -103,13 +103,13 @@ admissions-system/
 - [/] A student can only open **their own** tickets (check `student_id` against the session)
 
 ## Batch 6: Admin dashboard + close ticket
-- [ ] Admin dashboard: **all** tickets with student name, subject, date, and status
-- [ ] `Ticket::close()` sets the status to `closed`
-- [ ] Show the "Close ticket" button to admins only
-- [ ] On the server, refuse to close unless the role is `admin`
-- [ ] Write `CLOSED` to the log
-- [ ] On a closed ticket, hide the reply form **and** reject replies on the server
-- [ ] Both sides can still read a closed ticket
+- [/] Admin dashboard: **all** tickets with student name, subject, date, and status
+- [/] `Ticket::close()` sets the status to `closed`
+- [/] Show the "Close ticket" button to admins only
+- [/] On the server, refuse to close unless the role is `admin`
+- [/] Write `CLOSED` to the log
+- [/] On a closed ticket, hide the reply form **and** reject replies on the server
+- [/] Both sides can still read a closed ticket
 
 ## Batch 7: Security check
 - [ ] Every query with user input uses prepared statements
