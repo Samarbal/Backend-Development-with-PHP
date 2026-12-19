@@ -20,7 +20,7 @@ Students open tickets to ask Admissions a question, both sides reply in one thre
 | 6 | Admin dashboard + close ticket | ⬜ |
 | 7 | Security check | ⬜ |
 | 8 | UI, Navigation & Bonus filter | ✅ |
-| 9 | Deliverables | ⬜ |
+| 9 | Deliverables | ✅ |
 
 Change ⬜ towhen a batch is done.
 
@@ -128,9 +128,9 @@ admissions-system/
 - [/] Bonus: Filter the admin dashboard by category
 
 ## Batch 9: Deliverables
-- [ ] Final `database/schema.sql` export with sample data
-- [ ] ZIP of the project
-- [ ] Short report that covers:
+- [/] Final `database/schema.sql` export with sample data
+- [/] ZIP of the project
+- [/] Short report that covers:
   - local setup
   - how to import the database
   - demo accounts (admin + student)

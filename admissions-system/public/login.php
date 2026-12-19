@@ -38,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-<?php require_once '../includes/navbar.php'; ?>
 
 <div class="auth-container">
     <div class="auth-header"><img src="../assets/alaqsa-logo.png" alt="شعار جامعة الأقصى" class="auth-logo"></div>

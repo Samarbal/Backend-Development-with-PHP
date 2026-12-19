@@ -1,5 +1,6 @@
 -- create database
 CREATE DATABASE IF NOT EXISTS admissions_db;
+USE admissions_db;
 
 -- create user table 
 CREATE TABLE IF NOT EXISTS users (
