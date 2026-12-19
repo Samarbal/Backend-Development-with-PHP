@@ -7,14 +7,20 @@ require_once '../classes/Ticket.php';
 
 $error = '';
 $success = '';
+$newTicketId = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $subject  = trim($_POST['subject']);
-    $category = $_POST['category'];
-    $question = trim($_POST['question']);
+    $subject  = trim($_POST['subject'] ?? '');
+    $category = $_POST['category'] ?? '';
+    $question = trim($_POST['question'] ?? '');
+
+    // define allowed categories to prevent invalid input
+    $allowedCategories = ['registration', 'documents', 'general'];
 
     if (empty($subject) || empty($category) || empty($question)) {
-        $error = "All fields are required.";
+        $error = "جميع الحقول مطلوبة.";
+    } elseif (!in_array($category, $allowedCategories, true)) {
+        $error = "التصنيف المختار غير صالح.";
     } else {
         $db = new Database();
         $ticket = new Ticket($db->getConnection());
@@ -22,48 +28,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $newTicketId = $ticket->open($_SESSION['user_id'], $subject, $category, $question);
 
         if ($newTicketId) {
-            $success = "Your ticket ID is #" . $newTicketId;
+            $success = "تم إرسال التذكرة بنجاح! رقم التذكرة الخاص بك هو #" . $newTicketId;
         } else {
-            $error = "Failed to submit ticket. Please try again.";
+            $error = "تعذّر إرسال التذكرة، يرجى المحاولة مرة أخرى.";
         }
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>New Ticket - Admissions Inquiry</title>
+    <title>تذكرة جديدة - نظام استفسارات القبول</title>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <h2>Open a New Inquiry Ticket</h2>
+
+<?php require_once '../includes/navbar.php'; ?>
+
+<div class="container">
+    <div class="page-header">
+        <h2>فتح تذكرة استفسار جديدة</h2>
+        <a href="student_dashboard.php" class="btn btn-secondary btn-sm">رجوع لتذاكري</a>
+    </div>
 
     <?php if ($error): ?>
-        <p style="color: red;"><?= htmlspecialchars($error) ?></p>
+        <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
     <?php endif; ?>
 
     <?php if ($success): ?>
-        <p style="color: green; font-weight: bold;"><?= htmlspecialchars($success) ?></p>
+        <div class="alert alert-success">
+            <?= htmlspecialchars($success) ?>
+            — <a href="ticket_view.php?id=<?= (int) $newTicketId ?>">فتح التذكرة الآن</a>
+        </div>
     <?php endif; ?>
 
     <form method="POST" action="new_ticket.php">
-        <label>Subject:</label><br>
-        <input type="text" name="subject" required placeholder="e.g., Missing transcript"><br><br>
+        <div class="form-group">
+            <label>الموضوع</label>
+            <input type="text" name="subject" required placeholder="مثال: نقص في كشف الدرجات">
+        </div>
 
-        <label>Category:</label><br>
-        <select name="category" required>
-            <option value="registration">Registration</option>
-            <option value="documents">Documents</option>
-            <option value="general">General Inquiry</option>
-        </select><br><br>
+        <div class="form-group">
+            <label>التصنيف</label>
+            <select name="category" required>
+                <option value="registration">التسجيل</option>
+                <option value="documents">الوثائق</option>
+                <option value="general">استفسار عام</option>
+            </select>
+        </div>
 
-        <label>Question / Details:</label><br>
-        <textarea name="question" rows="5" cols="40" required></textarea><br><br>
+        <div class="form-group">
+            <label>تفاصيل الاستفسار</label>
+            <textarea name="question" rows="5" required placeholder="اكتب سؤالك أو مشكلتك بوضوح..."></textarea>
+        </div>
 
-        <button type="submit">Submit Ticket</button>
+        <button type="submit">إرسال التذكرة</button>
     </form>
+</div>
 
-    <br>
-    <a href="student_dashboard.php">Back to My Tickets</a>
 </body>
 </html>

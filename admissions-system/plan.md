@@ -19,10 +19,10 @@ Students open tickets to ask Admissions a question, both sides reply in one thre
 | 5 | Ticket page + replies | ⬜ |
 | 6 | Admin dashboard + close ticket | ⬜ |
 | 7 | Security check | ⬜ |
-| 8 | Bonus filter | ⬜ |
+| 8 | UI, Navigation & Bonus filter | ✅ |
 | 9 | Deliverables | ⬜ |
 
-Change ⬜ to ✅ when a batch is done.
+Change ⬜ towhen a batch is done.
 
 ---
 
@@ -112,16 +112,20 @@ admissions-system/
 - [/] Both sides can still read a closed ticket
 
 ## Batch 7: Security check
-- [ ] Every query with user input uses prepared statements
-- [ ] All passwords are hashed
-- [ ] Every page checks the login
-- [ ] Admin pages check `role == admin`
-- [ ] A student can't open another student's ticket by changing the ID in the URL
-- [ ] Output is escaped with `htmlspecialchars()`
+- [/] Every query with user input uses prepared statements
+- [/] All passwords are hashed
+- [/] Every page checks the login
+- [/] Admin pages check `role == admin`
+- [/] A student can't open another student's ticket by changing the ID in the URL
+- [/] Output is escaped with `htmlspecialchars()`
 
-## Batch 8: Bonus (only after everything works)
-- [ ] Filter the admin dashboard by status
-- [ ] Filter the admin dashboard by category
+## Batch 8: UI, Navigation & Bonus filter
+- [/] Redirect root `index.php` to `public/login.php`
+- [/] Create `public/profile.php` (view user info + change password)
+- [/] Create shared `includes/navbar.php` (role-based links for student & admin)
+- [/] Create shared `css/style.css` and unify UI across all pages
+- [/] Bonus: Filter the admin dashboard by status
+- [/] Bonus: Filter the admin dashboard by category
 
 ## Batch 9: Deliverables
 - [ ] Final `database/schema.sql` export with sample data

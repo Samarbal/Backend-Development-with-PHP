@@ -2,41 +2,54 @@
 require_once '../includes/auth.php';
 requireRole('student');
 
-
 require_once '../classes/Database.php';
 require_once '../classes/Ticket.php';
 
 $db = new Database();
 $ticketObj = new Ticket($db->getConnection());
-$myTickets = $ticketObj->getByStudent($_SESSION['user_id']); 
+$myTickets = $ticketObj->getByStudent($_SESSION['user_id']);
 
+// translate status and category values to Arabic for display
+$statusLabels = [
+    'open' => 'مفتوحة',
+    'in_progress' => 'قيد المعالجة',
+    'closed' => 'مغلقة'
+];
+$categoryLabels = [
+    'registration' => 'التسجيل',
+    'documents' => 'الوثائق',
+    'general' => 'استفسار عام'
+];
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>Student Dashboard</title>
+    <title>تذاكري - لوحة الطالب</title>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <h2>My Admissions Tickets</h2>
-    <p>
-        <a href="new_ticket.php">+ Open New Ticket</a> | 
-        <a href="profile.php">My Profile</a> | 
-        <a href="logout.php">Logout</a>
-    </p>
+
+<?php require_once '../includes/navbar.php'; ?>
+
+<div class="container">
+    <div class="page-header">
+        <h2>تذاكر الاستفسار الخاصة بي (<?= count($myTickets) ?>)</h2>
+        <a href="new_ticket.php" class="btn">+ فتح تذكرة جديدة</a>
+    </div>
 
     <?php if (empty($myTickets)): ?>
-        <p>You haven't opened any tickets yet.</p>
+        <p class="muted">لم تقم بفتح أي تذاكر حتى الآن.</p>
     <?php else: ?>
-        <table border="1" cellpadding="8" cellspacing="0">
+        <table>
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Subject</th>
-                    <th>Category</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Action</th>
+                    <th>#</th>
+                    <th>الموضوع</th>
+                    <th>التصنيف</th>
+                    <th>تاريخ الإنشاء</th>
+                    <th>الحالة</th>
+                    <th>الإجراء</th>
                 </tr>
             </thead>
             <tbody>
@@ -44,14 +57,22 @@ $myTickets = $ticketObj->getByStudent($_SESSION['user_id']);
                     <tr>
                         <td>#<?= htmlspecialchars($t['id']) ?></td>
                         <td><?= htmlspecialchars($t['subject']) ?></td>
-                        <td><?= htmlspecialchars($t['category']) ?></td>
+                        <td><?= htmlspecialchars($categoryLabels[$t['category']] ?? $t['category']) ?></td>
                         <td><?= htmlspecialchars($t['created_at']) ?></td>
-                        <td><strong><?= htmlspecialchars($t['status']) ?></strong></td>
-                        <td><a href="ticket_view.php?id=<?= $t['id'] ?>">View</a></td>
+                        <td>
+                            <span class="badge status-<?= htmlspecialchars($t['status']) ?>">
+                                <?= htmlspecialchars($statusLabels[$t['status']] ?? $t['status']) ?>
+                            </span>
+                        </td>
+                        <td>
+                            <a href="ticket_view.php?id=<?= (int) $t['id'] ?>" class="btn btn-sm">عرض</a>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
     <?php endif; ?>
-    </body>
+</div>
+
+</body>
 </html>

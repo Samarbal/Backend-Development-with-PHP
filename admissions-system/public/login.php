@@ -3,7 +3,7 @@ session_start();
 require_once '../classes/Database.php';
 require_once '../classes/User.php';
 
-// If the user is already logged in, redirect them to the appropriate dashboard
+// redirect logged-in users to their respective dashboards
 if (isset($_SESSION['user_id'])) {
     header("Location: " . ($_SESSION['role'] === 'admin' ? 'admin_dashboard.php' : 'student_dashboard.php'));
     exit();
@@ -12,8 +12,8 @@ if (isset($_SESSION['user_id'])) {
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email    = trim($_POST['email']);
-    $password = $_POST['password'];
+    $email    = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
 
     $db = new Database();
     $user = new User($db->getConnection());
@@ -26,32 +26,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         exit();
     } else {
-        $error = "Invalid email or password.";
+        $error = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>Login - Admissions Inquiry System</title>
+    <title>تسجيل الدخول - نظام استفسارات القبول</title>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <h2>Login</h2>
+<?php require_once '../includes/navbar.php'; ?>
+
+<div class="auth-container">
+    <div class="auth-header"><img src="../assets/alaqsa-logo.png" alt="شعار جامعة الأقصى" class="auth-logo"></div>
+    <h2>تسجيل الدخول</h2>
+    <p class="muted">نظام استفسارات القبول والتسجيل - جامعة الأقصى</p>
+
     <?php if ($error): ?>
-        <p style="color: red;"><?= htmlspecialchars($error) ?></p>
+        <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
     <?php endif; ?>
 
     <form method="POST" action="login.php">
-        <label>Email:</label><br>
-        <input type="email" name="email" required><br><br>
+        <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" name="email" required placeholder="example@alaqsa.edu.ps">
+        </div>
 
-        <label>Password:</label><br>
-        <input type="password" name="password" required><br><br>
+        <div class="form-group">
+            <label>كلمة المرور</label>
+            <input type="password" name="password" required>
+        </div>
 
-        <button type="submit">Login</button>
+        <button type="submit">دخول</button>
     </form>
 
-    <p>Don't have an account? <a href="register.php">Register here</a></p>
+    <p class="muted" style="margin-top: 18px;">
+        ما عندك حساب طالب؟ <a href="register.php">إنشاء حساب جديد</a>
+    </p>
+</div>
+
 </body>
 </html>
