@@ -1,17 +1,19 @@
 # Student Admissions Inquiry System — Technical Report
 
+**Student Name:** Samar Mohammed Balousha  
+**Student ID:** 2320222601  
 **Course:** Web Programming II  
 **University:** Al-Aqsa University – Gaza, Faculty of Computer  
 **Instructor:** Eng. Khaled M. Almunirawi  
-**Student:** Samar Mohammed Balousha  
-**Student ID:** 2320222601 
-**Date:** December 19, 2026  
+**Date:** December 30, 2026  
 
 ---
 
 ## 1. Project Overview
 
 The **Student Admissions Inquiry System** is an object-oriented PHP and MySQL web application that allows students to submit inquiries to the Admissions Department, follow responses in a single threaded conversation, and track each ticket's status from opening to closure. Only Admissions administrators can view all tickets, filter them, and close resolved inquiries.
+
+**Summary of Completed Work:** The completed project provides account registration and login, a shared right-to-left interface, separate dashboards for students and administrators, ticket creation, threaded replies, status tracking, ticket closure, and password changes. All inquiry data is stored in a relational MySQL database, and ticket opening and closure events are recorded in an activity log. Section 10 presents the user interface screens.
 
 **Technology Stack:** PHP 8.3+ (OOP with PDO), MySQL, Apache (XAMPP), HTML, and CSS.
 
@@ -22,6 +24,7 @@ The **Student Admissions Inquiry System** is an object-oriented PHP and MySQL we
 ```text
 admissions-system/
 ├── index.php                 # Redirects to public/login.php
+├── REPORT.md                 # Technical report
 ├── classes/
 │   ├── Database.php          # PDO MySQL connection manager
 │   ├── User.php              # Registration, login, logout, profile & password update
@@ -46,8 +49,18 @@ admissions-system/
 │   └── alaqsa-logo.png       # University logo
 ├── logs/
 │   └── ticket_activity.log   # Append-only activity log file
-└── database/
-    └── schema.sql            # Database schema and sample accounts
+├── database/
+│   └── schema.sql            # Database schema and sample accounts
+└── screenshots/
+    ├── 01_login.png
+    ├── 02_register.png
+    ├── 03_student_dashboard.png
+    ├── 04_new_ticket.png
+    ├── 05_ticket_student_view.png
+    ├── 06_admin_dashboard.png
+    ├── 07_ticket_admin_view.png
+    ├── 08_ticket_closed.png
+    └── 09_profile.png
 ```
 
 ---
@@ -71,6 +84,8 @@ Database connection settings are configured in `classes/Database.php` (default X
 2. Click the **Import** tab at the top.
 3. Choose the file `database/schema.sql` from the project folder and click **Go**.
 4. The script creates the `admissions_db` database, builds the three related tables (`users`, `tickets`, `ticket_replies`) with primary and foreign keys, and inserts the preconfigured demo admin and student accounts.
+
+The same database script is also included as `admissions_db_schema.sql` at the root of the submission ZIP; either copy can be imported.
 
 ---
 
@@ -125,3 +140,63 @@ Database connection settings are configured in `classes/Database.php` (default X
    Log back in as the student, open the ticket from **تذاكري (My Tickets)**, confirm the admin's reply appears in chronological order with author name and timestamp, and post a follow-up reply.
 4. **Admin Closes the Ticket:**  
    Log in as the admin, open the ticket, and click **إغلاق التذكرة (Close Ticket)**. The status changes to `closed`, a `CLOSED` entry is appended to `logs/ticket_activity.log`, the reply form is hidden, and any further replies are rejected on the server while both sides can still read the full thread.
+
+---
+
+## 10. User Interface Screens
+
+The following screenshots show the student and administrator interfaces of the completed system.
+
+### 10.1 Login Page (public/login.php)
+
+![Figure 1: Login Page](screenshots/01_login.png)
+
+Students and Admissions administrators sign in with their email address and password. The system redirects each user to the dashboard for their role and provides a link for students who need to create an account.
+
+### 10.2 Student Registration Page (public/register.php)
+
+![Figure 2: Student Registration Page](screenshots/02_register.png)
+
+A new student creates an account by entering a first name, family name, email address, and password. The account is automatically assigned the student role, and the page links back to the login page for existing users.
+
+### 10.3 Student Dashboard (public/student_dashboard.php)
+
+![Figure 3: Student Dashboard](screenshots/03_student_dashboard.png)
+
+The signed-in student sees only their own tickets, including the ticket number, subject, category, creation date, and current status. From this page, the student can open a new ticket or view an existing one.
+
+### 10.4 Open New Ticket (public/new_ticket.php)
+
+![Figure 4: Open New Ticket](screenshots/04_new_ticket.png)
+
+The student submits a new inquiry by entering a subject, selecting a category, and writing the question. The navigation bar and the Back to My Tickets button allow the student to return to the dashboard.
+
+### 10.5 Ticket Conversation — Student View (public/ticket_view.php?id=4)
+
+![Figure 5: Ticket Conversation — Student View](screenshots/05_ticket_student_view.png)
+
+The student reads the original question and the full conversation with the Admissions Department. Each reply shows its author, role, and timestamp, and the student can add a follow-up reply while the ticket remains active.
+
+### 10.6 Admin Dashboard with Bonus Filters (public/admin_dashboard.php)
+
+![Figure 6: Admin Dashboard with Bonus Filters](screenshots/06_admin_dashboard.png)
+
+The administrator views all student tickets with each student's name and ticket status. Bonus filters allow the list to be narrowed by status or category, and a reset button restores the full list.
+
+### 10.7 Ticket Conversation — Admin View (public/ticket_view.php?id=7)
+
+![Figure 7: Ticket Conversation — Admin View](screenshots/07_ticket_admin_view.png)
+
+The administrator reviews the student's question and replies within the same conversation. Only the administrator sees the Close Ticket button, which is used after the inquiry has been resolved.
+
+### 10.8 Closed Ticket View (public/ticket_view.php?id=5)
+
+![Figure 8: Closed Ticket View](screenshots/08_ticket_closed.png)
+
+A closed ticket remains available for reading, including the original question and all replies. A notice states that no new replies can be added, and the reply form is no longer displayed.
+
+### 10.9 Profile and Password Change (public/profile.php)
+
+![Figure 9: Profile and Password Change](screenshots/09_profile.png)
+
+This page displays the signed-in user's name, email address, and role. To change the password, the user enters the current password, enters a new password, and confirms it. The screenshot shows the administrator's profile.
